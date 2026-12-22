@@ -128,4 +128,77 @@ document.addEventListener('keydown', e => {
     toggle.focus()
   }
 })
-document.querySelectorAll('.trial').forEach(button => button.onclick = () => find('dialog').showModal())
+document.querySelectorAll('.trial').forEach(button => button.onclick = () => find('#trial').showModal())
+
+// Integration explorer (block 13)
+const tiles = Array.from(document.querySelectorAll('.orbit-tiles button'))
+const filters = document.querySelectorAll('.filters button')
+const integrationCount = find('.integration-count')
+const connect = find('#connect')
+const orbit = find('.orbit')
+const orbitToggle = find('.orbit-toggle')
+orbitToggle.onclick = () => {
+  const stopped = orbit.classList.toggle('stopped')
+  orbitToggle.setAttribute('aria-label', stopped ? 'Продолжить вращение' : 'Приостановить вращение')
+}
+const hints = {
+  pos: 'Сообщите менеджеру версию кассовой программы и количество точек. Он уточнит, как подключить начисление и списание бонусов.',
+  crm: 'Уточните у менеджера, какие данные о гостях можно перенести и как настроить обмен с вашей версией системы.',
+  web: 'Расскажите менеджеру, как гости оформляют заказ на сайте. Он подскажет, на каком этапе можно подключить программу лояльности.'
+}
+function layoutIntegrations(filter) {
+  filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter))
+  const visibleTiles = tiles.filter(tile => {
+    tile.hidden = filter !== 'all' && tile.dataset.group !== filter
+    return !tile.hidden
+  })
+  const n = visibleTiles.length
+  integrationCount.querySelector('b').textContent = n
+  integrationCount.querySelector('span').textContent = (n === 3 ? 'системы' : 'систем') + ' для подключения'
+  // Keep the logos upright, and separate the rings as the selection changes.
+  orbit.classList.toggle('show-all', filter === 'all')
+  const inner = n > 10 ? 5 : 0
+  visibleTiles.forEach((tile, index) => {
+    const inside = index < inner
+    const radius = inside ? 22.5 : n <= 4 ? 32 : 42
+    const angle = (inside ? (index + 0.5) / inner : (index - inner) / (n - inner)) * Math.PI * 2
+    tile.style.setProperty('--angle', angle + 'rad')
+    tile.style.setProperty('--distance', -radius + 'cqi')
+    tile.classList.toggle('inner', inside)
+    tile.style.left = (50 + Math.sin(angle) * radius) + '%'
+    tile.style.top = (50 - Math.cos(angle) * radius) + '%'
+  })
+}
+filters.forEach(button => button.onclick = () => layoutIntegrations(button.dataset.filter))
+layoutIntegrations('all')
+tiles.forEach(tile => tile.onclick = () => {
+  const logo = tile.querySelector('img')
+  find('#system-logo').src = logo.src
+  find('#system-name').textContent = logo.alt
+  find('#system-info').textContent = hints[tile.dataset.group]
+  const link = find('#system-page')
+  link.href = tile.dataset.page || 'https://samosale.ru/restoran#rec661834488'
+  link.textContent = tile.dataset.page ? 'Подробнее об интеграции' : 'Все интеграции Samosale'
+  connect.showModal()
+})
+
+// Live message preview (block 11). Inputs stay in this tab.
+const venue = find('#venue')
+venue.addEventListener('input', () => {
+  const name = venue.value.trim() || venue.placeholder
+  find('#sender-name').textContent = name
+  find('#avatar').textContent = Array.from(name)[0].toLocaleUpperCase('ru')
+})
+const offers = [
+  [find('#reward').textContent, find('#reward-caption').textContent, find('#greeting').textContent],
+  ['Десерт в подарок', 'в день рождения', 'Анна, с днём рождения! Приходите отметить праздник с друзьями. Выбирайте любой десерт из меню, он за наш счёт.'],
+  ['500 бонусов', 'до воскресенья', 'Анна, давно не виделись! Начислили вам 500 бонусов. До воскресенья ими можно оплатить часть счёта. Увидимся за ужином?']
+]
+const occasions = document.querySelectorAll('.occasions button')
+occasions.forEach((button, index) => button.onclick = () => {
+  occasions.forEach(option => option.setAttribute('aria-pressed', option === button))
+  const [reward, caption, greeting] = offers[index]
+  find('#reward').textContent = reward
+  find('#reward-caption').textContent = caption
+  find('#greeting').textContent = greeting
+})
