@@ -30,14 +30,19 @@
 <p>Собирайте базу гостей, начисляйте бонусы и&nbsp;приглашайте на&nbsp;повторный визит через чат-бота в&nbsp;Telegram или MAX. Без установки приложений.</p>
 <div class="buttons"><button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button><a class="btn outline" href="https://samosale.ru/restoran#popup:consultation">Получить консультацию</a></div>
 </div>
-<div class="scene" aria-label="Примеры сообщений гостю">
-<img src="assets/table.jpg" alt="Ужин в ресторане" id="photo">
-<div class="notification" aria-live="polite">
-<svg class="telegram" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#29a9eb"/><path fill="white" d="M8 19 30 10q2-1 1.5 2L28 29q-.4 2-2.7.6l-8-5.8q-1-.8 0-1.7L26 14.5q.5-.7-.5-.3l-11 7q-1 .6-2 .2L8 20q-1-.4 0-1"/></svg>
-<div><b>Ресторан «Базилик»</b><small>сейчас</small><div id="message">Анна, у вас 500 бонусов! Потратьте их на ужин в эти выходные 💚</div></div>
+<section class="scene" aria-label="Как работает Samosale на примере Анны" aria-roledescription="Карусель">
+<div class="frames" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="story">
+<div id="caption" aria-live="off" aria-atomic="true">
+<div class="outcome"><span id="step">01 / 03</span><span id="result">Новый гость в базе</span></div>
+<div id="message">Анна сканирует QR-код за столиком и регистрируется в чат-боте.</div>
 </div>
-<div class="controls"><div id="dots"></div><button aria-label="Предыдущее сообщение" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Следующее сообщение" id="next"><svg><use href="#arrow"/></svg></button></div>
-</div>
+<div class="controls">
+<button id="play" aria-label="Приостановить показ"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M7 4l12 8-12 8z"/></svg></button>
+<div id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+<button aria-label="Предыдущий шаг" id="prev"><svg><use href="#arrow"/></svg></button>
+<button aria-label="Следующий шаг" id="next"><svg><use href="#arrow"/></svg></button>
+</div></div></section>
 </section>
 <div class="wrap metrics">
 <div><svg><use href="#trend"/></svg><div><strong>+30%</strong>к выручке через 3 месяца*</div></div>
@@ -64,7 +69,7 @@
 </section>
 <section class="wrap block end"><h2>Попробуйте Samosale в своём ресторане</h2><button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button></section>
 </main>
-<footer class="wrap"><img src="assets/brand.svg" alt="Samosale" width="130"><span>Концепт редизайна · Примеры сообщений вымышлены</span><a href="https://samosale.ru/contacts">Контакты</a></footer>
+<footer class="wrap"><img src="assets/brand.svg" alt="Samosale" width="130"><span>Концепт редизайна · История Анны вымышлена</span><a href="https://samosale.ru/contacts">Контакты</a></footer>
 <dialog><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Бесплатный доступ</h3><p>Выберите мессенджер, чтобы перейти к боту Samosale и запросить тестовый доступ.</p>
 <a class="btn" href="https://r.bothelp.io/tg?domain=cvetovobot&amp;start=c1785754142811-ds">Telegram</a>
 <a class="btn outline" href="https://r.bothelp.io/max?domain=id6319245888_3_bot&amp;start=c1781844239895-ds">MAX</a>
