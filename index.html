@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Samosale — программа лояльности для ресторанов</title>
 <link rel="icon" href="assets/icon.svg">
-<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/cormorant-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/cormorant-500-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=hero-4">
-<script defer src="app.js?v=hero-4"></script>
+<link rel="preload" href="assets/onest/Onest-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/onest/Onest-Medium.woff" as="font" type="font/woff" crossorigin>
+<script>document.documentElement.dataset.cta = new URLSearchParams(location.search).get('cta') === 'control' ? 'control' : 'buttons'</script>
+<link rel="stylesheet" href="style.css?v=onest-1">
+<script defer src="app.js?v=onest-1"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -20,18 +20,61 @@
 <symbol id="click" viewBox="0 0 24 24"><path d="m10 10 11 4-5 2-2 5zM4 4l3 3m4-5v4M2 11h4m0 5 1-1m8-8 2-2"/></symbol>
 <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 4q6 4 0 8m2 3q4 1 4 6"/></symbol>
 </svg>
-<header><div class="wrap bar">
-<a href="./"><img src="assets/brand.svg" alt="Samosale" width="150" height="24"></a>
-<nav id="menu"><a href="#solutions">Решения</a><a href="#how">Как это работает</a><a href="https://samosale.ru/pricing">Тарифы</a><a href="#faq">Вопросы</a></nav>
-<div class="actions"><a class="login" href="https://app.samosale.ru/auth/login">Войти</a><a class="btn small" href="https://samosale.ru/demo">Посмотреть демо</a><button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Меню">☰</button></div>
-</div></header>
+<header>
+<div class="bar">
+  <div class="identity">
+    <a href="https://samosale.ru/"><img src="assets/source/logo.svg" width="150" height="24" alt="Samosale"></a>
+    <span class="accreditation"><img src="assets/source/check.svg" width="9" height="10" alt="">аккредитованная<br>IT-компания РФ</span>
+  </div>
+  <button id="toggle" aria-label="Навигационное меню" aria-controls="menu" aria-expanded="false"><i></i></button>
+  <nav id="menu" aria-label="Главное меню">
+    <div class="nav-links">
+      <div class="dropdown">
+        <button aria-expanded="false" aria-controls="catalog">Решения</button>
+        <div id="catalog" class="panel" hidden>
+<details open><summary>Для общепита</summary><div><a href="https://samosale.ru/shaurma">Шаурма</a><a href="https://samosale.ru/stolovye">Столовые</a><a href="https://samosale.ru/pekarnya">Пекарни</a><a href="https://samosale.ru/konditerskaya">Кондитерские</a><a href="https://samosale.ru/kafe">Кафе</a><a href="https://samosale.ru/restoran">Рестораны</a><a href="https://samosale.ru/sushi_pizza">Доставки суши и пиццы</a><a href="https://samosale.ru/bar">Бары и пабы</a></div></details>
+<details><summary>Для HoReCa</summary><div><a href="https://samosale.ru/turbaza">Турбазы</a><a href="https://samosale.ru/kemping">Кемпинги и глэмпинги</a><a href="https://samosale.ru/banya">Бани и сауны</a><a href="https://samosale.ru/detskij-centr">Развлекательные центры</a><a href="https://samosale.ru/tajm-kafe">Тайм-кафе</a><a href="https://samosale.ru/batutnyj-centr">Батутные центры</a></div></details>
+<details><summary>Для ритейла и розницы</summary><div><a href="https://samosale.ru/sportivnyj-magazin">Магазины спортпита</a><a href="https://samosale.ru/polufabrikaty">Магазины полуфабрикатов</a><a href="https://samosale.ru/magazin-gadzhetov">Магазин электроники</a><a href="https://samosale.ru/rybnyj-magazin">Рыбные магазины</a><a href="https://samosale.ru/apteka">Аптеки</a><a href="https://samosale.ru/magazin-igrushek">Магазины игрушек</a><a href="https://samosale.ru/vinnyj-magazin">Винные магазины</a><a href="https://samosale.ru/kosmetika">Магазины косметики</a><a href="https://samosale.ru/sadovyj">Садовые магазины</a><a href="https://samosale.ru/vejpshop">Вейпшопы</a><a href="https://samosale.ru/produkty">Продуктовые магазины</a><a href="https://samosale.ru/odezhda">Магазины одежды</a><a href="https://samosale.ru/aksessuary-smartfon">Аксессуары для смартфонов</a><a href="https://samosale.ru/tovary-dlya-doma">Магазины товаров для дома</a><a href="https://samosale.ru/rukodelie">Магазины товаров для творчества</a><a href="https://samosale.ru/stroitelnyj-magazin">Магазин стройматериалов</a><a href="https://samosale.ru/myasnoj">Мясные магазины</a><a href="https://samosale.ru/cvety">Магазин цветов</a><a href="https://samosale.ru/zoomagazin">Зоомагазин</a></div></details>
+<details><summary>Для медицины</summary><div><a href="https://samosale.ru/stomatologiya">Стоматологии</a><a href="https://samosale.ru/laboratoriya">Лаборатории (Анализы)</a><a href="https://samosale.ru/klinika">Клиники</a><a href="https://samosale.ru/veterinarnaya-klinika">ВетКлиники</a></div></details>
+<details><summary>Для beauty сферы</summary><div><a href="https://samosale.ru/salony-krasoti">Салоны красоты</a><a href="https://samosale.ru/barbershop">Барбершопы</a><a href="https://samosale.ru/parikmaherskaya">Паркмахерские</a><a href="https://samosale.ru/spa-centr">SPA-салоны</a><a href="https://samosale.ru/nogti">Ногтевые студии</a></div></details>
+<details><summary>Для интеграций</summary><div><a href="https://samosale.ru/moysklad">Мой склад</a><a href="https://samosale.ru/yclients">Yclients</a><a href="https://samosale.ru/iiko">iiko</a><a href="https://samosale.ru/evotor-new">Эвотор</a><a href="https://samosale.ru/tirika">Тирика</a><a href="https://samosale.ru/tilda">Tilda</a><a href="https://samosale.ru/1c">1c</a></div></details>
+<details><summary>Для автобизнеса</summary><div><a href="https://samosale.ru/avtomojka">Автомойки</a><a href="https://samosale.ru/avtotovary">Автозапчасти</a><a href="https://samosale.ru/avtoservis">Автосервисы (CTO)</a></div></details>
+<details><summary>Для прочего бизнеса</summary><div><a href="https://samosale.ru/prokat">Прокаты</a></div></details>
+        </div>
+      </div>
+      <a href="https://samosale.ru/pricing">Тарифы</a>
+      <a href="https://samosale.ru/partners">Партнерам</a>
+      <a href="https://samosale.ru/contacts">Контакты</a>
+      <a href="https://samosale.ru/support">Поддержка</a>
+      <div class="dropdown">
+        <button aria-expanded="false" aria-controls="more">Еще</button>
+        <div id="more" class="panel" hidden>
+          <a href="https://support.samosale.ru/knowledge_base/">База знаний</a>
+          <a href="https://samosale.ru/blog">Блог</a>
+          <details><summary>Модули</summary><a href="https://samosale.ru/otzivy">Запросы отзывов</a><a href="https://samosale.ru/referal">Реферальная система</a><a href="https://samosale.ru/analytics">Сквозная аналитика</a><a href="https://samosale.ru/cashback">Кэшбэк</a><a href="https://samosale.ru/client_base">Сервис для сбора клиентской базы</a></details>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <a href="https://app.samosale.ru/auth/login">Вход</a>
+      <a class="demo" href="https://samosale.ru/demo">Посмотреть демо</a>
+    </div>
+  </nav>
+</div>
+</header>
 <main>
 <section class="hero">
 <div class="copy">
 <span class="tag"><svg><use href="#dish"/></svg>Лояльность для ресторанов</span>
-<h1>Превращайте <span class="qualifier"><br>новых </span>гостей<br><em>в постоянных</em></h1>
+<h1>Превращайте <span class="qualifier"><br>новых </span>гостей<br>в постоянных</h1>
 <p>Собирайте базу гостей в&nbsp;Telegram или MAX. Чат‑бот начислит бонусы и&nbsp;пригласит вернуться. Без отдельного приложения.</p>
-<div class="buttons"><button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button><a class="consult" href="https://samosale.ru/restoran#popup:consultation"><span>Получить консультацию</span><b>Консультация</b><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="buttons">
+  <button class="btn trial">Попробовать бесплатно</button>
+  <a class="btn consult" title="Связаться с менеджером Samosale в Telegram" href="https://t.me/appsamosalebot" target="_blank" rel="noopener" aria-label="Получить консультацию в Telegram">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9H4l1.6-3A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg>
+    Получить консультацию
+  </a>
+</div>
 </div>
 <div class="scene">
 <video id="story" width="1408" height="864" muted playsinline loop preload="none"
@@ -61,13 +104,71 @@
 <div><em>02</em><h3>Бот собирает отзывы</h3><p>После ужина бот попросит оценить визит. О проблеме узнает управляющий, а довольному гостю бот предложит пригласить друга.</p></div>
 <div><em>03</em><h3>Гость получает приглашение</h3><p>Настройте автоматические сообщения к дню рождения или после перерыва в визитах. Добавьте бонусы или отправьте приглашение без них.</p></div>
 </div></section>
+<section class="wrap block maps" id="maps">
+  <div class="map-copy">
+    <h2>Повышайте рейтинг ресторана на&nbsp;картах</h2>
+    <p>Бот сам спросит, как прошёл ужин, и предложит довольному гостю оставить отзыв на картах. Если что-то пошло не так, управляющий получит сообщение и сможет связаться с гостем.</p>
+    <a class="textlink" href="https://samosale.ru/otzivy">Как работает сбор отзывов <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="map-art">
+    <img src="assets/source/map.jpg" loading="lazy" alt="Пример карточки заведения с оценками и отзывами на карте">
+    <div class="map-prompt"><span>★★★★★</span>Как вам ужин?<small>Поделитесь впечатлениями на картах</small></div>
+  </div>
+  <div class="map-data">
+    <div><b>92%</b> гостей читают отзывы о ресторане</div>
+    <div><b>63%</b> проверяют, насколько отзывы правдивы и полезны</div>
+  </div>
+  <small>По <a href="https://samosale.ru/restoran#rec5330088801">данным Samosale</a>. Методика исследования на странице не указана.</small>
+</section>
+<section class="wrap block" id="trust">
+  <h2>Почему нам доверяют</h2>
+  <div class="trust-grid">
+    <a href="#reviews"><img src="assets/source/otziv.svg" alt="" loading="lazy"><span>400+ отзывов<br>на пяти площадках</span></a>
+    <div><img src="assets/source/tochka.svg" alt="" loading="lazy"><span>Партнёр<br>Банка Точка</span></div>
+    <a href="https://samosale.ru/info-accreditation"><img src="assets/source/min.svg" alt="" loading="lazy"><span>ИТ-компания<br>с аккредитацией Минцифры</span></a>
+    <a href="https://reestr.digital.gov.ru/reestr/901401/"><img src="assets/source/rrpo.svg" alt="" loading="lazy"><span>В реестре российского ПО<br>под номером 14483</span></a>
+  </div>
+</section>
+<section class="wrap block" id="reviews">
+  <h2>Что говорят о Samosale</h2>
+  <div class="reviews">
+    <figure>
+      <figcaption><img src="assets/source/author6.jpeg" alt="" loading="lazy"><div>Норайр Мхоян<small>Владелец кафе</small></div></figcaption>
+      <blockquote>«Готовая платформа, только <mark>один раз настроить</mark> и всё»</blockquote>
+      <p>Норайр отмечает автоматическое начисление и списание бонусов. Создавать собственную систему для сайта кафе не пришлось.</p>
+    </figure>
+    <figure>
+      <figcaption><img src="assets/source/author5.jpg" alt="" loading="lazy"><div>Юлия Самарина<small>Студия ароматов, Саратов</small></div></figcaption>
+      <blockquote>«Клиенты <mark>охотно регистрируются</mark>»</blockquote>
+      <p>Посетители получают бонусы без скачивания приложения. В студии также запустили приглашения для друзей.</p>
+    </figure>
+    <figure>
+      <figcaption><img src="assets/source/author3.jpg" alt="" loading="lazy"><div>Нелли Кабакова<small>LackyLady, Красноярск</small></div></figcaption>
+      <blockquote>«За 5 месяцев <mark>выручка выросла на 20%</mark>»</blockquote>
+      <p>Нелли отмечает, что удобно начислять праздничные бонусы и отправлять клиентам сообщения об акциях и новинках.</p>
+    </figure>
+  </div>
+  <div class="note">Фрагменты <a href="https://samosale.ru/restoran#rec5327080701">отзывов клиентов Samosale</a> из разных сфер и их краткое содержание. Результаты индивидуальны.</div>
+</section>
 <section class="wrap block" id="faq"><h2>Частые вопросы</h2>
 <details><summary>Нужно ли гостю скачивать приложение?</summary><p>Отдельное приложение ресторана не понадобится. Гость выбирает Telegram или MAX и общается с ботом прямо в мессенджере.</p></details>
 <details><summary>Можно ли подключить iiko?</summary><p>Да, Samosale поддерживает <a href="https://samosale.ru/iiko">интеграцию с iiko</a>. Для другой кассовой системы уточните совместимость у менеджера.</p></details>
 <details><summary>Сколько стоит программа для сети?</summary><p>Сверьте условия на <a href="https://samosale.ru/pricing">странице тарифов</a>. Для расчёта по сети сообщите менеджеру количество точек и название кассовой системы.</p></details>
 <details><summary>Как посмотреть видеопрезентацию?</summary><p>Запросите <a href="https://samosale.ru/restoran#video_presentation">ссылку на видео</a> на сайте Samosale. Она придёт в мессенджер.</p></details>
 </section>
-<section class="wrap block end"><h2>Попробуйте Samosale в своём ресторане</h2><button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button></section>
+<section class="block launch" id="launch">
+  <div class="wrap">
+    <h2>Запустим программу <br>с&nbsp;вашей базой гостей</h2>
+    <p>Проверим совместимость с вашей кассой. Если подключать кассу не нужно, можно работать во встроенной CRM.</p>
+    <div class="launch-grid">
+      <div><div class="art transfer"></div><h3>Сохраним данные гостей</h3><p>Перенесём клиентскую базу из прежнего сервиса вместе с накопленными данными.</p></div>
+      <div><div class="art setup"></div><h3>Поможем с настройкой</h3><p>Персональный менеджер поможет выбрать правила начисления бонусов и настроить программу.</p></div>
+      <div><div class="art help"></div><h3>Ответим и в выходные</h3><p>Если официант не может списать бонусы, ему поможет специалист поддержки. Команда на связи каждый день.</p></div>
+      <div><div class="art guard"></div><h3>Проверим списания бонусов</h3><p>Samosale заметит подозрительные операции с бонусами и предупредит управляющего.</p></div>
+    </div>
+    <button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button>
+  </div>
+</section>
 </main>
 <footer class="wrap"><img src="assets/brand.svg" alt="Samosale" width="130"><span>Концепт редизайна · История Анны вымышлена</span><a href="https://samosale.ru/contacts">Контакты</a></footer>
 <dialog><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Бесплатный доступ</h3><p>Выберите мессенджер, чтобы перейти к боту Samosale и запросить тестовый доступ.</p>
