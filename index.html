@@ -9,8 +9,8 @@
 <link rel="preload" href="assets/onest/Onest-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/onest/Onest-Medium.woff" as="font" type="font/woff" crossorigin>
 <script>document.documentElement.dataset.cta = new URLSearchParams(location.search).get('cta') === 'control' ? 'control' : 'buttons'</script>
-<link rel="stylesheet" href="style.css?v=onest-1">
-<script defer src="app.js?v=onest-1"></script>
+<link rel="stylesheet" href="style.css?v=regulars-1">
+<script defer src="app.js?v=regulars-1"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -94,16 +94,10 @@
 </div>
 <div class="wrap note">* По <a href="https://samosale.ru/restoran">данным Samosale</a>. Результат зависит от заведения и условий программы.</div>
 <section class="wrap block" id="solutions">
-<h2>Решения для вашего формата</h2>
+<h2 id="how">Как сделать гостя постоянным</h2>
 <div class="tabs"><button aria-pressed="true">Ресторан</button><button aria-pressed="false">Кафе и бары</button><button aria-pressed="false">Сеть заведений</button></div>
-<article aria-live="polite"><img id="formatPhoto" alt="" src="assets/pasta.jpg"><div><h3 id="title">Повод вернуться после первого ужина</h3><p id="description">Бот запоминает частоту визитов каждого гостя. Если постоянный гость пропускает привычный пятничный ужин, предложите ему бонусы на следующую встречу.</p><a href="https://samosale.ru/demo">Посмотреть демо →</a></div></article>
+<article aria-live="polite"><img id="formatPhoto" alt="" src="assets/pasta.jpg"><div><h3 id="title">Ещё один ужин в пятницу</h3><p id="description">В пятницу гость впервые поужинал у вас и получил бонусы. В следующий четверг бот напомнит, сколько бонусов накопилось, и пригласит гостя на пятничный ужин.</p><a href="https://samosale.ru/demo">Посмотреть демо →</a></div></article>
 </section>
-<section class="wrap block" id="how"><h2>От первого визита до следующего</h2>
-<div class="steps">
-<div><em>01</em><h3>Гость открывает бота</h3><p>Предложите за столиком отсканировать QR-код. Гость регистрируется в мессенджере и получает приветственные бонусы.</p></div>
-<div><em>02</em><h3>Бот собирает отзывы</h3><p>После ужина бот попросит оценить визит. О проблеме узнает управляющий, а довольному гостю бот предложит пригласить друга.</p></div>
-<div><em>03</em><h3>Гость получает приглашение</h3><p>Настройте автоматические сообщения к дню рождения или после перерыва в визитах. Добавьте бонусы или отправьте приглашение без них.</p></div>
-</div></section>
 <section class="wrap block maps" id="maps">
   <div class="map-copy">
     <h2>Повышайте рейтинг ресторана на&nbsp;картах</h2>
@@ -156,18 +150,42 @@
 <details><summary>Сколько стоит программа для сети?</summary><p>Сверьте условия на <a href="https://samosale.ru/pricing">странице тарифов</a>. Для расчёта по сети сообщите менеджеру количество точек и название кассовой системы.</p></details>
 <details><summary>Как посмотреть видеопрезентацию?</summary><p>Запросите <a href="https://samosale.ru/restoran#video_presentation">ссылку на видео</a> на сайте Samosale. Она придёт в мессенджер.</p></details>
 </section>
-<section class="block launch" id="launch">
-  <div class="wrap">
-    <h2>Запустим программу <br>с&nbsp;вашей базой гостей</h2>
-    <p>Проверим совместимость с вашей кассой. Если подключать кассу не нужно, можно работать во встроенной CRM.</p>
+<section class="block launch" id="launch" aria-labelledby="launch-title">
+  <div class="launch-panel">
+    <h2 id="launch-title">Ваши гости. <span>Ваши правила.</span><br>Поможем запустить программу</h2>
     <div class="launch-grid">
-      <div><div class="art transfer"></div><h3>Сохраним данные гостей</h3><p>Перенесём клиентскую базу из прежнего сервиса вместе с накопленными данными.</p></div>
-      <div><div class="art setup"></div><h3>Поможем с настройкой</h3><p>Персональный менеджер поможет выбрать правила начисления бонусов и настроить программу.</p></div>
-      <div><div class="art help"></div><h3>Ответим и в выходные</h3><p>Если официант не может списать бонусы, ему поможет специалист поддержки. Команда на связи каждый день.</p></div>
-      <div><div class="art guard"></div><h3>Проверим списания бонусов</h3><p>Samosale заметит подозрительные операции с бонусами и предупредит управляющего.</p></div>
+      <div>
+        <span class="launch-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <ellipse cx="16" cy="7" rx="11" ry="4"/>
+            <path d="M5 11c5 4 17 4 22 0v5c0 5-22 5-22 0zM5 20c5 4 17 4 22 0v5c0 5-22 5-22 0z"/>
+          </svg>
+        </span>
+        <h3>Перенесём базу</h3>
+        <p>Сохраним данные гостей при переходе из другой программы лояльности.</p>
+        <p>Проверим совместимость с вашей кассой. Если интеграция не нужна, подключим встроенную CRM.</p>
+      </div>
+      <div>
+        <span class="launch-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path fill-rule="evenodd" d="M7 4h18a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H11l-8 5V9a5 5 0 0 1 4-5Zm2.5 9a2 2 0 1 0 .1 0Zm6.5 0a2 2 0 1 0 .1 0Zm6.5 0a2 2 0 1 0 .1 0Z"/>
+          </svg>
+        </span>
+        <h3>Настроим бонусы</h3>
+        <p>Вместе с менеджером вы решите, сколько бонусов начислять и когда приглашать гостей снова.</p>
+        <p>Если у команды возникнут вопросы, специалисты поддержки ответят в любой день недели.</p>
+      </div>
+      <div>
+        <span class="launch-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M18 1 4 17q-1 2 1 2h9v11q0 2 2 0l13-16q1-2-1-2h-9V2q0-2-1-1Z"/></svg>
+        </span>
+        <h3>Проверим списания</h3>
+        <p>Если Samosale заметит подозрительное списание бонусов, управляющий получит уведомление.</p>
+        <p>Он сможет сразу проверить операцию и выяснить, почему списали бонусы.</p>
+      </div>
     </div>
-    <button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button>
   </div>
+  <button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button>
 </section>
 </main>
 <footer class="wrap"><img src="assets/brand.svg" alt="Samosale" width="130"><span>Концепт редизайна · История Анны вымышлена</span><a href="https://samosale.ru/contacts">Контакты</a></footer>
