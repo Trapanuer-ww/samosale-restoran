@@ -9,7 +9,7 @@ a:hover,button:hover,em,article a,p a,dialog>a:last-child{color:var(--g)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
 img{display:block}
 header{border-bottom:1px solid #e9eeeb;position:relative;z-index:2;background:white}
-.bar,nav,.actions,.buttons,.controls,.tabs,footer,.btn,.tag,.metrics>div{display:flex;align-items:center;gap:14px}
+.bar,nav,.actions,.buttons,.tabs,footer,.btn,.tag,.metrics>div{display:flex;align-items:center;gap:14px}
 .bar,footer{justify-content:space-between}
 .bar{height:88px;font-size:15px;font-weight:700}
 nav,.actions{gap:clamp(20px,2.5vw,40px)}
@@ -27,31 +27,14 @@ p{font-size:18px;line-height:1.55;color:#58635d;font-weight:500}
 .copy p{max-width:510px}
 .buttons{margin-top:32px;gap:12px}
 article img{width:100%;height:100%;object-fit:cover}
-.scene{background:#103e30;color:white;border-radius:32px;overflow:hidden;container-type:inline-size}
-.frames{position:relative;aspect-ratio:1.69}
-.frames i{position:absolute;inset:0;background:url(assets/guest.jpg) center .2% / auto 302% no-repeat;opacity:0;transition:opacity .45s}
-.frames i:nth-child(2){background-position:center center}
-.frames i:last-child{background-position:center 99.8%}
-.frames i:first-child,.frames i.visible{opacity:1}
-.story{padding:5cqw 6cqw 4.4cqw}
-.outcome{display:flex;align-items:center;gap:12px;color:#96f4bd;font-weight:800;font-size:clamp(16px,4cqw,24px);letter-spacing:-.03em}
-#step{font-size:13px;background:#ffffff17;color:white;padding:6px 10px;border-radius:10px;white-space:nowrap;letter-spacing:0}
-#message{font-size:clamp(16px,3.5cqw,20px);font-weight:550;line-height:1.4;min-height:2.8em;margin:12px 0 18px;text-wrap:pretty}
-.controls{gap:10px}
-.controls button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffffff14;color:white;border:1px solid #ffffff45}
-.controls button:hover{background:white;color:#103e30}
-#prev svg{transform:rotate(180deg)}
-#play svg{width:18px;stroke-width:3.5}
+.scene{position:relative;border-radius:32px;overflow:hidden;background:var(--mint)}
+#story{display:block;width:100%;height:auto;aspect-ratio:19/18}
+#play{position:absolute;top:16px;right:16px;border-radius:50%;background:#102c23a6;color:white;width:44px;height:44px;backdrop-filter:blur(10px)}
+#play:hover{background:#103e30}
+#play:focus-visible{outline:3px solid white;outline-offset:3px}
+#play svg{display:block;width:18px;margin:auto;stroke-width:3.5}
 #play path:last-child{stroke-width:2;fill:currentColor}
 #play:not(.paused) path:last-child,#play.paused path:first-child{display:none}
-#progress{display:flex;flex:1;gap:6px;margin:0 2cqw}
-#progress i{flex:1;background:#ffffff40;border-radius:4px;overflow:hidden;height:4px}
-#progress .done{background:#96f4bd}
-#progress .now:before{content:"";display:block;height:100%;background:#96f4bd;animation:progress 5.5s linear forwards;transform-origin:left}
-.scene.stopped .now:before{animation-play-state:paused!important}
-@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@container (max-width:420px){#message{min-height:4.2em;margin:10px 0}.outcome{gap:8px}#step{font-size:11px;padding:5px 7px}}
-@media(prefers-reduced-motion:reduce){.frames i{transition:none}}
 .metrics,.steps{display:grid;grid-template-columns:repeat(3,1fr)}
 .metrics{background:#f3f8f6;padding:32px 0;border-radius:26px}
 .metrics>div{justify-content:center;color:#53615a;gap:20px;font-size:15px}

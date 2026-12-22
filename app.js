@@ -1,57 +1,45 @@
 const find = selector => document.querySelector(selector)
-const slides = [
-  [find('#result').textContent, find('#message').textContent],
-  ['Бот приглашает снова', 'Анна давно не заходила. Бот предлагает десерт в подарок к ужину.'],
-  ['Повторный визит', 'Анна приходит на ужин с другом. У ресторана ещё один новый гость.']
-]
-const scene = find('.scene')
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const video = find('#story')
 const play = find('#play')
-const bars = document.querySelectorAll('#progress i')
-const frames = document.querySelectorAll('.frames i')
-let current = 0
-let paused = motion.matches
-let inView = false
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let autoplay = !motion.matches
+let visible = false
 
-function syncStory() {
-  scene.classList.toggle('stopped', paused || !inView || document.hidden)
-  play.classList.toggle('paused', paused)
-  play.setAttribute('aria-label', paused ? 'Продолжить показ' : 'Приостановить показ')
-  find('#caption').setAttribute('aria-live', paused ? 'polite' : 'off')
+function updateButton() {
+  play.classList.toggle('paused', video.paused)
+  play.setAttribute('aria-label', video.paused ? 'Воспроизвести видео' : 'Приостановить видео')
 }
-function show(step) {
-  current = (current + step + slides.length) % slides.length
-  frames.forEach((frame, i) => frame.classList.toggle('visible', current === i))
-  bars.forEach((bar, i) => {
-    bar.className = i === current ? 'now' : i < current ? 'done' : ''
+
+function startVideo() {
+  video.play().catch(error => {
+    if (error.name === 'NotAllowedError') autoplay = false
+    updateButton()
   })
-  find('#step').textContent = '0' + (current + 1) + ' / 03'
-  find('#result').textContent = slides[current][0]
-  find('#message').textContent = slides[current][1]
 }
-function manual(step) {
-  paused = true
-  syncStory()
-  show(step)
+
+function syncVideo() {
+  if (!visible || document.hidden || !autoplay) video.pause()
+  else startVideo()
 }
-find('#next').onclick = () => manual(1)
-find('#prev').onclick = () => manual(-1)
+
+video.addEventListener('play', updateButton)
+video.addEventListener('pause', updateButton)
+video.addEventListener('error', () => { play.hidden = true })
+play.hidden = Boolean(video.error)
 play.onclick = () => {
-  paused = !paused
-  syncStory()
+  autoplay = video.paused
+  if (autoplay) startVideo()
+  else video.pause()
 }
-find('#progress').onanimationend = () => show(1)
-document.addEventListener('visibilitychange', syncStory)
 motion.addEventListener('change', () => {
-  paused = motion.matches
-  syncStory()
+  autoplay = !motion.matches
+  syncVideo()
 })
+document.addEventListener('visibilitychange', syncVideo)
 new IntersectionObserver(([entry]) => {
-  inView = entry.intersectionRatio >= 0.5
-  syncStory()
-}, { threshold: 0.5 }).observe(scene)
-syncStory()
-show(0)
+  visible = entry.intersectionRatio >= 0.45
+  syncVideo()
+}, { threshold: 0.45 }).observe(video)
 
 const formats = [
   ['pasta', find('#title').textContent, find('#description').textContent],

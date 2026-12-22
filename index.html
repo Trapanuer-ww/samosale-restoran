@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Samosale — программа лояльности для ресторанов</title>
 <link rel="icon" href="assets/icon.svg">
-<link rel="stylesheet" href="style.css?v=eb60b59">
-<script defer src="app.js?v=eb60b59"></script>
+<link rel="stylesheet" href="style.css?v=video-1">
+<script defer src="app.js?v=video-1"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -30,19 +30,16 @@
 <p>Собирайте базу гостей, начисляйте бонусы и&nbsp;приглашайте на&nbsp;повторный визит через чат-бота в&nbsp;Telegram или MAX. Без установки приложений.</p>
 <div class="buttons"><button class="btn trial">Попробовать бесплатно <svg><use href="#arrow"/></svg></button><a class="btn outline" href="https://samosale.ru/restoran#popup:consultation">Получить консультацию</a></div>
 </div>
-<section class="scene" aria-label="Как работает Samosale на примере Анны" aria-roledescription="Карусель">
-<div class="frames" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="story">
-<div id="caption" aria-live="off" aria-atomic="true">
-<div class="outcome"><span id="step">01 / 03</span><span id="result">Новый гость в базе</span></div>
-<div id="message">Анна сканирует QR-код за столиком и регистрируется в чат-боте.</div>
+<div class="scene">
+<video id="story" width="950" height="900" muted playsinline loop preload="none"
+       poster="assets/loyalty-cover.jpg" src="assets/loyalty.mp4"
+       aria-label="Анна ставит завтраку пять звёзд в чат-боте ресторана. Бот благодарит её и дарит 300 бонусов на следующий визит. Пример программы лояльности.">
+<a href="assets/loyalty.mp4">Посмотреть пример работы чат-бота</a>
+</video>
+<button id="play" class="paused" type="button" aria-label="Воспроизвести видео" aria-controls="story" hidden>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M7 4l12 8-12 8z"/></svg>
+</button>
 </div>
-<div class="controls">
-<button id="play" aria-label="Приостановить показ"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M7 4l12 8-12 8z"/></svg></button>
-<div id="progress" aria-hidden="true"><i></i><i></i><i></i></div>
-<button aria-label="Предыдущий шаг" id="prev"><svg><use href="#arrow"/></svg></button>
-<button aria-label="Следующий шаг" id="next"><svg><use href="#arrow"/></svg></button>
-</div></div></section>
 </section>
 <div class="wrap metrics">
 <div><svg><use href="#trend"/></svg><div><strong>+30%</strong>к выручке через 3 месяца*</div></div>
