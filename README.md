@@ -8,6 +8,7 @@
 
 ## Что изменилось
 
+- По примеру [Story Event](https://storyevent.ru/wedding/) крупный заголовок и кнопки расположены слева, а видео доходит до правого края. На телефоне видео идёт первым. Высота блока учитывает размер окна, чтобы до прокрутки были видны три показателя с подписями.
 - На первом экране [видео длительностью 13 секунд](assets/loyalty.mp4). В одном непрерывном плане две гостьи смотрят в телефон. Бот спрашивает, как прошёл завтрак, получает оценку и предлагает бонусы на следующий визит. Диалог и сумма бонусов вымышлены.
 - Видео без звука запускается, когда видно не менее 45% ролика. Показ можно приостановить. При системной настройке уменьшения движения для запуска нужно нажать кнопку воспроизведения.
 - По примеру [Loona](https://loona.ai/) сценарии разделены по формату бизнеса. Сеть может сразу посмотреть пример запуска новой точки.
@@ -23,6 +24,6 @@ H1. История гостя и сценарии по форматам могу
 
 ## Материалы и запуск
 
-Видео смонтировано на основе [съёмки Mixkit №43257](https://mixkit.co/free-stock-video/friends-looking-at-social-networks-in-the-cafe-43257/) по [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Диалог, анимация оценки и зацикливание добавлены для концепта. Логотип и фирменные цвета — Samosale. Фотографии Unsplash — [ужин](https://images.unsplash.com/photo-1414235077428-338989a2e8c0), [паста](https://images.unsplash.com/photo-1551183053-bf91a1d81141), [зал](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4). Шрифт Manrope распространяется по [OFL](assets/OFL.txt).
+Видео смонтировано на основе [съёмки Mixkit №43257](https://mixkit.co/free-stock-video/friends-looking-at-social-networks-in-the-cafe-43257/) по [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Диалог, анимация оценки и зацикливание добавлены для концепта. Логотип и фирменные цвета — Samosale. Фотографии Unsplash — [ужин](https://images.unsplash.com/photo-1414235077428-338989a2e8c0), [паста](https://images.unsplash.com/photo-1551183053-bf91a1d81141), [зал](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4). Шрифты [Manrope](assets/OFL.txt) и [Cormorant Garamond](assets/OFL-Cormorant.txt) распространяются по OFL.
 
 Откройте index.html в браузере. Сборка и установка зависимостей не требуются.
