@@ -321,21 +321,21 @@ figure:first-child small,figure:first-child p{color:#d6dfda}
   background:linear-gradient(142deg,#f2f8f5,#f7f9fa);
   padding:clamp(48px,5.6vw,90px) 0;
 }
-.integration-layout,.try{
+.integration-layout{
   display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);
   align-items:center;column-gap:4%
 }
-.integration-copy,.composer{align-self:end}
+.integration-copy{align-self:end}
 .eyebrow{font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:#56695f;margin-bottom:18px}
-.integrations h2,.try h2{text-align:left;font-size:clamp(36px,3.75vw,56px);letter-spacing:-.045em;font-weight:600}
+.integrations h2{text-align:left;font-size:clamp(36px,3.75vw,56px);letter-spacing:-.045em;font-weight:600}
 .integrations h2 span{color:var(--g);display:block}
 .integration-count{display:flex;align-items:center;gap:22px;margin:30px 0 20px}
 .integration-count b{font-size:clamp(72px,8vw,116px);line-height:.95;letter-spacing:-.07em}
 .integration-count span{max-width:175px;font-size:clamp(19px,1.75vw,26px);line-height:1.1;font-weight:600;letter-spacing:-.8px}
 .integration-copy p{max-width:440px}
-.filters,.occasions{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 0}
 .filters{max-width:405px}
-.filters button,.occasions button{
+.filters button{
   font-weight:500;line-height:1.25;font-size:15px;padding:12px 17px;
   border:1px solid #d2dfd9;border-radius:30px;transition:background-color .2s,border-color .2s
 }
@@ -372,75 +372,17 @@ figure:first-child small,figure:first-child p{color:#d6dfda}
 #system-logo{width:88px;margin-bottom:12px}
 #connect a{text-align:center}
 
-/* 11 — personalized sample, no data submission */
-.try{
-  background:#102c22;color:white;border-radius:36px;
-  padding:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr) minmax(0,.94fr);column-gap:6%
-}
-.try .eyebrow{color:#acdec2}
-.try h2 span{display:block;color:#dcff9e}
-.composer p{color:#d5dfda;margin-top:18px;font-size:17px;max-width:420px}
-.composer label{display:block;font-size:15px;font-weight:500;margin:26px 0 9px}
-.composer input{
-  display:block;width:100%;padding:15px 18px;border:1px solid #ffffff55;border-radius:12px;
-  color:white;background:#ffffff0e;font:inherit;letter-spacing:inherit
-}
-.composer input::placeholder{color:#c9d9cf}
-.composer input:focus-visible{outline:2px solid #dcff9e;outline-offset:3px}
-.occasions{margin-top:15px;gap:8px}
-.occasions button{border-color:#ffffff40;padding:11px 14px;font-size:14px}
-.occasions button:hover{color:#dcff9e;border-color:#dcff9e}
-.occasions [aria-pressed=true]{background:#dcff9e;color:var(--ink)}
-.occasions [aria-pressed=true]:hover{color:var(--ink)}
-.try-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:32px;align-self:start}
-.try-actions .btn{background:var(--gold);color:#18231e}
-.try-actions .btn:hover{background:#ffdb5b}
-.try-actions a{border-bottom:1px solid #ffffff66;padding:4px 0}
-.try-actions a:hover{color:#dcff9e}
-.preview{
-  grid-area:1/2/3/3;align-self:stretch;display:grid;place-items:center;min-height:450px;padding:30px;
-  background:radial-gradient(#ffffff24 1px,transparent 1px) center/18px 18px,radial-gradient(ellipse at 50% 40%,#318160,#1d493b);
-  border-radius:28px
-}
-.messenger{width:100%;max-width:355px;min-width:0;border-radius:26px;background:#e5f1ea;box-shadow:0 24px 60px #001f1866;color:var(--ink)}
-.sender{display:flex;align-items:center;gap:12px;padding:16px 22px;border-radius:26px 26px 0 0;background:white}
-#avatar{display:grid;place-items:center;color:white;background:var(--g);border-radius:50%;width:44px;aspect-ratio:1;font-size:22px;font-weight:600;flex:none}
-.sender b{font-size:18px;font-weight:600;overflow-wrap:anywhere;line-height:1.1}
-.sender small{display:block;color:#65796c;font-size:14px;margin-top:2px}
-.chat{margin:22px 24px 14px 14px;background:white;border-radius:18px 18px 18px 4px;padding:6px;box-shadow:0 2px 3px #0026190d}
-.ticket{position:relative;color:#122a1c;background:#dfff9c;border-radius:13px;padding:22px 23% 22px 14px}
-#reward{font-size:clamp(22px,2vw,29px);line-height:1.06;font-weight:600;letter-spacing:-1px}
-#reward-caption{display:block;font-size:14px;margin-top:5px}
-.ticket svg{position:absolute;width:19%;height:auto;right:5%;top:50%;transform:translateY(-50%) rotate(12deg);color:#00864b;stroke-width:4}
-#greeting{padding:12px 10px;line-height:1.4;font-size:16px;min-height:8.5em}
-.preview-label{font-size:13px;color:#506b5b;text-align:center;padding:4px 0 20px}
-@media(max-width:1050px){
-  .try{padding:36px;column-gap:4%}
-  .preview{padding:18px}
-  .occasions button{padding-inline:12px}
-  .try-actions{gap:16px}
-  .try-actions .btn{padding:0 15px}
-}
 @media(max-width:790px){
-  .integration-layout,.try{grid-template-columns:minmax(0,1fr)}
-  .integration-copy,.composer{width:100%}
-  .integrations h2,.try h2{font-size:clamp(30px,7.8vw,44px)}
+  .integration-layout{grid-template-columns:minmax(0,1fr)}
+  .integration-copy{width:100%}
+  .integrations h2{font-size:clamp(30px,7.8vw,44px)}
   .integration-count{margin:20px 0 14px;gap:16px}
   .filters{margin-top:20px}
   .filters button{font-size:14px;padding:10px 14px}
-  .orbit,.preview{grid-area:auto}
+  .orbit{grid-area:auto}
   .orbit{width:min(100%,480px);margin-top:24px}
   .orbit-tiles button{width:15%}
   .integration-contact{justify-self:center;margin-top:20px}
-  .try{padding:30px 5%;border-radius:24px}
-  .preview{min-height:0;margin-top:24px;padding:16px 12px;border-radius:20px}
-  .composer p{font-size:16px}
-  .sender{padding:12px 16px}
-  .chat{margin:14px 13px 10px 9px}
-  #greeting{min-height:0;font-size:15px}
-  .ticket{padding-block:16px}
-  .try-actions{margin-top:22px;justify-content:center}
-  .try-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.orbit-tiles button{transition:none}}
 

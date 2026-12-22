@@ -181,24 +181,3 @@ tiles.forEach(tile => tile.onclick = () => {
   link.textContent = tile.dataset.page ? 'Подробнее об интеграции' : 'Все интеграции Samosale'
   connect.showModal()
 })
-
-// Live message preview (block 11). Inputs stay in this tab.
-const venue = find('#venue')
-venue.addEventListener('input', () => {
-  const name = venue.value.trim() || venue.placeholder
-  find('#sender-name').textContent = name
-  find('#avatar').textContent = Array.from(name)[0].toLocaleUpperCase('ru')
-})
-const offers = [
-  [find('#reward').textContent, find('#reward-caption').textContent, find('#greeting').textContent],
-  ['Десерт в подарок', 'в день рождения', 'Анна, с днём рождения! Приходите отметить праздник с друзьями. Выбирайте любой десерт из меню, он за наш счёт.'],
-  ['500 бонусов', 'до воскресенья', 'Анна, давно не виделись! Начислили вам 500 бонусов. До воскресенья ими можно оплатить часть счёта. Увидимся за ужином?']
-]
-const occasions = document.querySelectorAll('.occasions button')
-occasions.forEach((button, index) => button.onclick = () => {
-  occasions.forEach(option => option.setAttribute('aria-pressed', option === button))
-  const [reward, caption, greeting] = offers[index]
-  find('#reward').textContent = reward
-  find('#reward-caption').textContent = caption
-  find('#greeting').textContent = greeting
-})
