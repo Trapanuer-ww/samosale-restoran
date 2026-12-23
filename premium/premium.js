@@ -63,6 +63,7 @@ const teams = [
     decision: 'Назначить ответственных за обучение и разбор вопросов на смене.'
   }
 ]
+const form = el('brief')
 const roles = [...document.querySelectorAll('.role-menu button')]
 function line(tag, text) {
   const node = document.createElement(tag)
@@ -80,7 +81,7 @@ function selectRole(index) {
 roles.forEach((button, index) => {
   button.onclick = () => {
     selectRole(index)
-    if (!el('brief').hidden) el('stakeholder').selectedIndex = index + 1
+    if (!form.hidden) el('stakeholder').selectedIndex = index + 1
   }
 })
 selectRole(0)
@@ -101,7 +102,8 @@ const posChecks = [
   'Уточнить модель терминала Эвотор, версию ПО и условия подключения.',
   'Составить карту касс по точкам и отдельно проверить каждую конфигурацию.',
   'Получить название и версию ПО, проверить варианты обмена с поставщиком.',
-  'Вместе с ИТ собрать список касс, версий и действующих лицензий.'
+  'Вместе с ИТ собрать список касс, версий и действующих лицензий.',
+  'Согласовать с интегратором Tillypad версию системы, доступные операции и пробный обмен данными.'
 ]
 function pilot(n) {
   if (n === 1) return 'Начать в одном ресторане с одной смены и проверить сценарий с управляющим.'
@@ -109,7 +111,7 @@ function pilot(n) {
   if (n < 30) return 'Начать с двух ресторанов с разным потоком гостей. После проверки составить график для остальных точек.'
   return 'Выбрать по представителю каждого формата и региона. Расширять программу по группам ресторанов, назначив ответственных в регионах.'
 }
-const form = el('brief')
+
 const summary = el('summary')
 const result = el('result')
 let message = ''
@@ -171,3 +173,64 @@ document.querySelectorAll('[data-contact]').forEach(button => button.onclick = (
     : fallback
   el('contact').showModal()
 })
+
+// The same choice carries through from a till or meeting into the pilot brief.
+document.querySelectorAll('[data-pos]').forEach(button => {
+  button.onclick = () => {
+    const index = [...el('pos').options].findIndex(option => option.value === button.dataset.pos)
+    el('posTitle').textContent = button.dataset.pos === 'Другая' ? 'Какая касса у вас?' : button.dataset.pos
+    el('requirements').textContent = posChecks[index] + ' До запуска проверим начисление бонусов, списание и отмену чека.'
+    el('usePos').onclick = () => {
+      el('posInfo').close()
+      if (form.hidden) el('revise').click()
+      el('pos').selectedIndex = index
+      location.hash = 'plan'
+      el('plan').scrollIntoView()
+    }
+    el('posInfo').showModal()
+  }
+})
+document.querySelector('.paper a').onclick = () => {
+  if (form.hidden) el('revise').click()
+  el('stakeholder').selectedIndex = roles.findIndex(b => b.getAttribute('aria-pressed') === 'true') + 1
+}
+const events = [
+  ['+320 бонусов', 'Гость оплатил ужин на 6 400 ₽'],
+  ['Приглашение', 'После паузы бот напомнил о бонусах'],
+  ['−320 бонусов', 'Гость вернулся и списал бонусы']
+]
+const pins = [...document.querySelectorAll('.pin')]
+let current = 0
+function showEvent(index) {
+  current = (index + events.length) % events.length
+  pins.forEach((pin,i) => pin.setAttribute('aria-pressed', String(i === current)))
+  document.querySelector('.model-art').dataset.index = current
+  el('event').textContent = events[current][0]
+  el('explain').textContent = events[current][1]
+  el('position').textContent = '0' + (current + 1)
+}
+pins.forEach((button, i) => {
+  button.onclick = () => showEvent(i)
+})
+el('prev').onclick = () => showEvent(current - 1)
+el('next').onclick = () => showEvent(current + 1)
+el('model').onkeydown = event => {
+  if (event.key === 'ArrowLeft') showEvent(current - 1)
+  if (event.key === 'ArrowRight') showEvent(current + 1)
+}
+
+const visitEnding = new Intl.PluralRules('ru')
+const visitNames = {one:'дополнительный визит',few:'дополнительных визита',many:'дополнительных визитов'}
+function showThreshold() {
+  const output = el('visits')
+  const cost = el('cost')
+  const margin = el('margin')
+  if (!cost.validity.valid || !margin.validity.valid) {
+    output.textContent = 'Укажите положительные суммы в целых рублях.'
+    return
+  }
+  const visits = Math.ceil(cost.valueAsNumber / margin.valueAsNumber)
+  output.textContent = visits.toLocaleString('ru-RU') + ' ' + visitNames[visitEnding.select(visits)] + ' для окупаемости'
+}
+el('economics').oninput = showThreshold
+showThreshold()

@@ -4,15 +4,13 @@
 
 Отдельная посадочная страница для обсуждения программы с управляющей компанией. Название Enterprise и условия индивидуального сопровождения предложены в рамках тестового задания. Это не утверждённый тариф и не обязательство поставщика. «Терра», 24 ресторана, 4 города, 2 точки пилота, гость и его приглашение — вымышленный пример. Фактические результаты не заявлены.
 
-## Порядок блоков
+## Как пройти путь клиента
 
-1. Первый экран и демо гостевого сценария
-2. Подход к запуску — `#approach`
-3. Пример «Терры» и PDF для руководства — `#case`
-4. Материалы для пяти участников согласования — `#approval`
-5. Конструктор плана, копирование и печать — `#plan`
-6. Вопросы о подключении — `#faq`
-7. Контакты и переход на общий лендинг
+1. На модели ресторана выберите кассу или столик. Стрелки переключают три события, от первого чека до возвращения гостя. Суммы условные. Видеодемо открывается отдельно.
+2. В [интеграциях](https://trapanuer-ww.github.io/samosale-restoran/premium/#integrations) выберите кассу и перенесите её в план. Конкретную версию и условия подключения проверяет интегратор.
+3. В [примере сети «Терра»](https://trapanuer-ww.github.io/samosale-restoran/premium/#case) раскройте третий вопрос. Минимальное число дополнительных визитов равно отношению затрат на пилот к марже с визита с округлением вверх. Подставьте собственные суммы. Исходные числа иллюстрируют расчёт, фактическая окупаемость не гарантируется.
+4. В [согласовании](https://trapanuer-ww.github.io/samosale-restoran/premium/#approval) переключите отдел, чтобы увидеть его вопросы и материалы для встречи.
+5. Проверьте [условия подключения](https://trapanuer-ww.github.io/samosale-restoran/premium/#faq) и соберите [план запуска](https://trapanuer-ww.github.io/samosale-restoran/premium/#plan). Его можно отредактировать, скопировать и сохранить в PDF.
 
 Статические файлы, без сборки. Из корня репозитория запустите `python3 -m http.server 8231` и откройте `http://localhost:8231/premium/`. Для копирования через Clipboard API нужен HTTPS или localhost. При запрете доступа к буферу текст выделяется для ручного копирования.
 
@@ -20,15 +18,17 @@
 
 ## Источники
 
+- [Oxide](https://oxide.computer/) послужил ориентиром для подачи продукта через демонстрацию. Модель ресторана и сценарий взаимодействия созданы для этого проекта.
+
 - [Описание программы для ресторанов](https://samosale.ru/restoran), [регистрация с менеджером](https://support.samosale.ru/knowledge_base/item/329824), [подключение iiko](https://support.samosale.ru/knowledge_base/item/329546), [контакты](https://samosale.ru/contacts).
 - Шрифт Onest, версия логотипа для тёмного фона и [ролик из основного концепта](../README.md). Реалистичные изображения созданы для концепта встроенным инструментом ImageGen. В репозитории используются версии WebP.
 
 <details>
 <summary>Запросы для изображений</summary>
 
-**premium/welcome.webp**
+**premium/restaurant.webp**
 
-Photorealistic candid editorial photograph for a world-class restaurant hospitality campaign. Cinematic wide horizontal still, 2.1:1, full bleed to all edges, no text anywhere. In an intimate high-end contemporary European restaurant at golden hour, on the RIGHT of the image a very charismatic, handsome male maître d’ / restaurant director, 38 years old, dark brown hair neatly swept back with a loose wave, elegantly groomed short beard, tailored dark espresso suit, crisp open-collar white shirt, small elegant white pocket square, is leaning slightly forward to welcome a familiar female guest, with a genuine subtle warm smile, his gaze downward and towards the left. He is shown in crisp side three-quarter profile from waist up in a very natural candid interaction. His face is the unmistakable focal point lit beautifully by warm late afternoon sunlight, realistic skin texture, his eyes clearly visible. His face centered at x=75%, y=37% in the composition, head fully inside frame with generous space above it. Only a softly out-of-focus hint of the back of the seated female guest's dark hair and shoulder low at x=52%, lower middle foreground. Elegant crystal glasses on tables, a small glowing brass mushroom table lamp at lower right, dark walnut paneling, tall mullioned windows with warm sheer curtains behind him at the far right, muted olive velvet, out-of-focus glints from other tables. Rich luminous amber and caramel highlights, deep cocoa shadows, filmic contrast, Leica 50mm, beautifully art-directed yet unposed, luxurious hospitality magazine cover quality. Composition crucial: entire LEFT 46 percent is VERY DARK low detail, blurred deep near-black dark olive wood paneled interior with a little bokeh, perfect empty space for future headline, visually connected with restaurant, no hard transition. All action in RIGHT HALF, man's face clear and large. No text, logos, no graphics, no collage, no signs, no letters, no markings, no visible phones, no eyewear.
+Create one exceptionally refined premium Octane rendered architectural scale model, an isometric cutaway of a sophisticated working fine-dining restaurant at night. A striking, tactile, meticulously crafted, technical industrial design studio visualization in 3D. LANDSCAPE 1.38:1 composition. A complete three-quarter view of a single rectangular floating restaurant floor diorama with its entire silhouette visible on PURE SOLID BLACK #000000, absolute black under it, empty outside the object. Generous safe border, no clipping. Center the model using almost all the frame width. Camera looks down at 32 degrees from up in the air, front corner towards us near bottom center, like a beautiful axonometric architectural drawing but a hyperreal architectural model. No roof and no upper floors. The two walls closest to camera removed completely. Tall dark bronze steel framed full-height window grids on back right wall, exposed charcoal fluted wall on back left. Inside a single sophisticated design restaurant: rich warm light spills from the exquisitely detailed backlit copper and glass bar on the left with bottles and row of upholstered high stools, emerald green banquettes at right, carefully spaced identical small groups of dark bentwood dining chairs around six round cream stone tables set with tiny white plates, glasses, glowing warm amber table lamps, realistic large potted olive trees in corners. In the near right corner a beautiful little host stand with an actual small glowing point-of-sale tablet, clear aisle through middle of room. Architectural pendant lights over tables. Every surface intentional, elegant and real. The base is a thin layered dark graphite metal slab, industrial tech, single beautiful fine vivid luminous mint-green light line inset between layers on both visible sides of the thin floating black base, tracing its perimeter. Amber internal lighting and beautifully deep emerald upholstery balanced with restrained mint highlights and some diffused moonlight on edges for clarity. Very sharp and intricate, museum scale crafted down to the tiniest details like a photograph of a real luxury detailed building model. Moody but legible. No people, NO typography, no text, no HUD, no marks or callouts, no interface, no borders, no additional objects, no background gradient or ground reflection, no surroundings, no other buildings. Avoid cartoon, avoid toy, avoid sci-fi, no exaggerated neon.
 
 **premium/terra.webp**
 

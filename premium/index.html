@@ -3,127 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151713">
+<meta name="theme-color" content="#0c1011">
 <title>Samosale для ресторанных сетей — индивидуальная программа лояльности</title>
 <meta name="description" content="Составьте план пилота для вашей сети ресторанов. Обсудим с вашей командой бонусы, интеграцию с кассами и запуск в первых заведениях.">
 <meta property="og:title" content="Samosale для ресторанных сетей">
-<meta property="og:image" content="https://trapanuer-ww.github.io/samosale-restoran/premium/welcome.webp">
+<meta property="og:image" content="https://trapanuer-ww.github.io/samosale-restoran/premium/restaurant.webp">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/onest/Onest-Medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="welcome.webp" as="image">
-<link rel="stylesheet" href="premium.css">
-<script src="premium.js" defer></script>
+<link rel="preload" href="restaurant.webp" as="image">
+<link rel="stylesheet" href="premium.css?v=room1">
+<script src="premium.js?v=room1" defer></script>
 </head>
-<body>
+<body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
   <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
 </defs></svg>
+<header class="wrap">
+  <a href="#top" class="brand"><img src="brand.svg" width="159" height="26" alt="Samosale"><span>Enterprise</span></a>
+  <nav id="navigation" aria-label="Разделы">
+    <a href="#integrations">Интеграции</a><a href="#case">Внедрение</a><a href="#approval">Согласование</a><a href="#faq">Вопросы</a>
+  </nav>
+  <button class="btn outline" data-contact>Обсудить проект <svg aria-hidden="true"><use href="#ne"/></svg></button>
+  <button id="menu" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+</header>
 <main>
-  <section class="hero" id="top" aria-labelledby="headline">
-    <img class="scene" src="welcome.webp" alt="" fetchpriority="high">
-    <header class="wrap">
-      <a href="#top" class="brand"><img src="brand.svg" width="159" height="26" alt="Samosale"><span>Enterprise</span></a>
-      <nav id="navigation" aria-label="Разделы">
-        <a href="#approach">Подход</a><a href="#case">Пример внедрения</a><a href="#approval">Согласование</a><a href="#faq">Вопросы</a>
-      </nav>
-      <button class="pill outline" data-contact>Обсудить проект <svg aria-hidden="true"><use href="#ne"/></svg></button>
-      <button id="menu" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
-    </header>
-    <div class="wrap intro">
-      <div class="kicker">Для ресторанных сетей</div>
-      <h1 id="headline">Лояльность гостей<br><em>по вашим правилам</em></h1>
-      <p>Разработаем программу лояльности под вашу сеть. Личный менеджер поможет на каждом этапе — от&nbsp;согласования с&nbsp;руководством до&nbsp;запуска во&nbsp;всех ресторанах.</p>
-      <div class="actions">
-        <a class="pill gold" href="#plan">Составить план запуска <svg aria-hidden="true"><use href="#ne"/></svg></a>
-        <button id="demo"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.7q0-1 1-.5l9 5.1q1 .7 0 1.4l-9 5.1q-1 .5-1-.5Z" fill="currentColor" stroke="none"/></svg></span>Смотреть демо</button>
+  <section id="approach" class="hero" aria-labelledby="headline">
+    <div class="wrap stage">
+      <div class="intro">
+        <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V9m5 9V5m5 13V8m5 10V3m5 15V7"/></svg>Для ресторанных сетей</div>
+        <h1 id="headline">Одна программа<br>лояльности<br>для всей сети</h1>
+        <p>Подключим ваши кассы, настроим бонусы и&nbsp;приглашения для гостей. Личный менеджер поможет согласовать проект и запустить пилот.</p>
+        <div class="actions">
+          <a class="btn green" href="#plan">Составить план запуска <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <button id="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path stroke="none" fill="currentColor" d="M10 7.9 16.7 12 10 16.1Z"/></svg>Смотреть демо</button>
+        </div>
+      </div>
+      <div id="model" class="exhibit" role="group" aria-label="Пример пути гостя в ресторане">
+        <div class="model-art" data-index="0">
+          <svg class="axes" aria-hidden="true" viewBox="0 0 1000 724" preserveAspectRatio="none">
+            <g class="wires"><path d="M-240 355 720 786M270 786 1250 331M-240 303 565 -15M441 -15 1240 316"/>
+            <path d="M-240 373 720 804M270 804 1250 349M-240 285 565 -33M441 -33 1240 298"/></g>
+          </svg>
+          <img class="restaurant" width="1474" height="1067" src="restaurant.webp" alt="Ресторан в разрезе с кассой, баром и столиками для гостей" fetchpriority="high">
+          <svg class="traces" viewBox="0 0 1000 724" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M806 408V222l62-62V79" />
+            <path d="M365 425V293L148 76V45" />
+            <path d="M598 268V153L690 61V34"/>
+          </svg>
+          <button class="pin" style="--x:80.6%;--y:56.3%" aria-pressed="true" aria-label="Шаг 1. Начисление бонусов"></button>
+          <button class="pin" style="--x:36.5%;--y:58.7%" aria-pressed="false" aria-label="Шаг 2. Приглашение"></button>
+          <button class="pin" style="--x:59.8%;--y:37%" aria-pressed="false" aria-label="Шаг 3. Повторный визит"></button>
+          <div class="signal" aria-hidden="true"><span></span><b id="event">+320 бонусов</b></div>
+        </div>
+        <div class="playback">
+          <button id="prev" aria-label="Предыдущий шаг"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <div aria-live="polite" aria-atomic="true"><span id="position">01</span><span class="total">/ 03</span><span id="explain">Гость оплатил ужин на 6 400 ₽</span></div>
+          <button id="next" aria-label="Следующий шаг"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
       </div>
     </div>
-    <div class="wrap base"><a href="#case"><svg aria-hidden="true"><use href="#down"/></svg>Пример внедрения</a></div>
   </section>
-  <section id="approach" aria-label="Что входит в сопровождение">
-    <div class="wrap features">
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="15" r="8"/><path d="M5 40v-3c0-7 7-12 16-12 3 0 5 .5 7 1.5M36 23c1 7 3 9 9 10-6 1-8 3-9 10-1-7-3-9-9-10 6-1 8-3 9-10Z"/></svg>
-        <div><h3>Личный менеджер</h3><p>Ведёт проект от первой встречи до&nbsp;запуска во всей сети.</p></div>
-      </article>
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 41H10a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h17l9 9v9m-9-18v10h9M14 21h12m-12 7h7"/><circle cx="35" cy="34" r="10"/><path d="m30 34 3 3 6-6"/></svg>
-        <div><h3>Помощь с согласованием</h3><p>Подготовим расчёт для директора и&nbsp;план подключения для ИТ.</p></div>
-      </article>
-      <article>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m4 15 20-10 20 10-20 10zM4 24l20 10 20-10M4 33l20 10 20-10"/></svg>
-        <div><h3>Поэтапный запуск</h3><p>Проверим программу на пилоте и&nbsp;вместе оценим результат.</p></div>
-      </article>
+  <section id="integrations" class="wrap systems" aria-labelledby="systemsTitle">
+    <h2 id="systemsTitle">Интеграции <br>с вашими кассами</h2>
+    <div class="logos">
+      <button data-pos="iiko" aria-label="Условия подключения iiko"><img src="../assets/integrations/iiko.png" alt="iiko"></button>
+      <button data-pos="r_keeper" aria-label="Условия подключения r_keeper"><img src="../assets/integrations/rkeeper.png" alt="r_keeper"></button>
+      <button data-pos="Эвотор" aria-label="Условия подключения Эвотор"><img src="../assets/integrations/evotor.png" alt="Эвотор"></button>
+      <button data-pos="Tillypad" aria-label="Условия подключения Tillypad"><img src="../assets/integrations/tillypad.png" alt="Tillypad"></button>
     </div>
+    <button class="more" data-pos="Другая">Другая касса <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </section>
-  <section class="wrap section project" id="case" aria-labelledby="caseTitle">
+  <section class="wrap project" id="case" aria-labelledby="caseTitle">
     <figure>
       <img src="terra.webp" loading="lazy" alt="Зал ресторана «Терра» с оливковым деревом у окна">
-      <figcaption><div class="wordmark">TERRA</div><span>24 ресторана &nbsp; · &nbsp; 4 города</span></figcaption>
+      <figcaption><span>Пример проекта &nbsp; / &nbsp; Вымышленная сеть</span><div class="wordmark">TERRA</div><span>24 ресторана &nbsp; · &nbsp; 4 города</span></figcaption>
     </figure>
     <div class="story">
-      <div class="kicker">Пример внедрения</div>
-      <h2 id="caseTitle">Как вернуть гостей<br>в рестораны «Терра»</h2>
-      <p>В сети из 24 итальянских ресторанов гости стали реже приходить на ужин. Покажем, как проверить новую программу на двух площадках.</p>
-      <small>«Терра» — вымышленная сеть. Это пример проекта.</small>
+      <div class="kicker">Пилотный проект</div>
+      <h2 id="caseTitle">Стоит ли запускать программу во всех 24&nbsp;ресторанах?</h2>
+      <p>У «Терры» стали реже бронировать столики по пятницам. Сеть хочет вернуть постоянных гостей. Начнём с двух ресторанов и проверим, окупятся ли приглашения на ужин.</p>
       <div class="steps">
-        <details open name="stages"><summary><span>01</span>Согласовать пилот</summary><p>Выберем два ресторана с разной аудиторией. Вместе с финансистом определим предельную стоимость угощения, а с ИТ проверим начисление и отмену бонусов на тестовом чеке.</p></details>
-        <details name="stages"><summary><span>02</span>Пригласить гостя на ужин</summary><p>Михаил обычно ужинает в «Терре» по пятницам, но пропустил три недели. Если он согласился получать сообщения, бот предложит повод заглянуть снова.</p><blockquote>Михаил, добрый вечер! В пятницу готовим равиоли с белыми грибами. Заглядывайте на ужин, тирамису за наш счёт.</blockquote></details>
-        <details name="stages"><summary><span>03</span>Решить, подключать ли всю сеть</summary><p>Сравним повторные визиты гостей, получивших приглашение, с контрольной группой. Вычтем стоимость угощений и программы. Если дополнительная прибыль и нагрузка на команду устроят сеть, составим график запуска в остальных 22 ресторанах.</p></details>
+        <details open name="stages"><summary><span>01</span>Кого пригласим</summary><p>Найдём гостей, которые обычно ужинали по пятницам, но пропустили несколько недель. Среди тех, кто согласился на сообщения, случайно выберем половину. Вторая половина станет контрольной группой.</p></details>
+        <details name="stages"><summary><span>02</span>Что получит гость</summary><p>Бот отправит приглашение от имени любимого ресторана. Вместе с управляющим заранее проверим, как официант оформит комплимент на кассе.</p><blockquote>Михаил, добрый вечер! В пятницу готовим равиоли с белыми грибами. Заглядывайте на ужин, тирамису за наш счёт.</blockquote></details>
+        <details name="stages"><summary><span>03</span>Сколько визитов окупят пилот</summary>
+          <p>Сравним визиты двух групп за одинаковый срок. Для решения о запуске в остальных 22 ресторанах посчитаем, сколько дополнительных ужинов нужно, чтобы покрыть расходы.</p>
+          <div id="economics">
+            <label>Затраты на пилот, ₽<input id="cost" inputmode="numeric" type="number" min="1" max="999999999" required value="60000"></label>
+            <label>Маржа с ужина, ₽<input id="margin" inputmode="numeric" type="number" min="1" max="9999999" required value="1200"></label>
+            <output id="visits" for="cost margin"></output>
+            <small>Подставьте свои цифры. В затраты включите подключение, сервис и все подаренные десерты. В марже учтите прочие переменные расходы. Числа в примере условные.</small>
+          </div>
+        </details>
       </div>
-      <a href="terra-pilot.pdf" class="text-link" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#save"/></svg>План для руководства · PDF</a>
+      <a href="terra-pilot.pdf" class="text-link" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#save"/></svg>План для руководства <span>PDF · 1 стр.</span></a>
     </div>
   </section>
-  <section id="approval" class="dark section" aria-labelledby="approvalTitle">
-    <div class="wrap">
-      <div class="kicker">Согласование проекта</div>
-      <h2 id="approvalTitle">Подключимся к разговору<br>с каждым отделом</h2>
-      <div class="roles">
-        <div class="role-menu" aria-label="С кем согласовать проект" role="group">
-          <button aria-pressed="true">Руководство</button>
-          <button aria-pressed="false">Маркетинг</button>
-          <button aria-pressed="false">ИТ и безопасность</button>
-          <button aria-pressed="false">Финансы</button>
-          <button aria-pressed="false">Управляющие</button>
-        </div>
-        <article class="paper" aria-live="polite">
-          <div class="sheet-label"><span>Материалы для встречи</span><span id="order">01 / 05</span></div>
-          <h3 id="question"></h3><p id="response"></p>
-          <ul id="deliverables"></ul>
-        </article>
+  <section id="approval" class="wrap approval" aria-labelledby="approvalTitle">
+    <div class="heading">
+      <h2 id="approvalTitle">Поможем защитить<br>проект перед командой</h2>
+      <p>Личный менеджер соберёт материалы для каждого отдела и подключит технических специалистов. Выберите, с кем вам нужно обсудить запуск.</p>
+    </div>
+    <div class="roles">
+      <div class="role-menu" aria-label="С кем согласовать проект" role="group">
+        <button aria-pressed="true">Руководство</button>
+        <button aria-pressed="false">Маркетинг</button>
+        <button aria-pressed="false">ИТ и безопасность</button>
+        <button aria-pressed="false">Финансы</button>
+        <button aria-pressed="false">Управляющие</button>
       </div>
-      <a class="text-link" href="#plan">Составить план для согласования <svg aria-hidden="true"><use href="#down"/></svg></a>
-    </div>
-  </section>
-  <section class="wrap section planning" id="plan" aria-labelledby="planTitle">
-    <div>
-      <div class="kicker">Ваш проект</div>
-      <h2 id="planTitle">С чего начнём <br>в вашей сети?</h2>
-      <p>Выберите задачу и условия запуска. Получите план первой встречи, который можно сохранить и переслать коллегам.</p>
-      <small>Без регистрации. Ответы остаются в браузере.</small>
-    </div>
-    <form id="brief">
-      <label class="wide">Название сети <span>по желанию</span><input id="company" maxlength="55" placeholder="Например, Терра" autocomplete="organization"></label>
-      <label>Ресторанов в сети<input type="number" id="count" required min="1" max="99999" value="24"></label>
-      <label>Кассовая система<select id="pos"><option>iiko</option><option>r_keeper</option><option>Эвотор</option><option>Несколько систем</option><option>Другая</option><option selected>Уточним на встрече</option></select></label>
-      <label class="wide">Главная задача<select id="task"><option>Вернуть постоянных гостей</option><option>Перейти с другой программы</option><option>Открыть новый ресторан</option><option>Начать собирать базу гостей</option></select></label>
-      <label class="wide">С кем предстоит согласование?<select id="stakeholder"><option>Со всей командой</option><option>С руководством</option><option>С маркетингом</option><option>С ИТ и безопасностью</option><option>С финансами</option><option>С управляющими</option></select></label>
-      <button class="pill green wide">Получить персональный план <svg aria-hidden="true"><use href="#ne"/></svg></button>
-    </form>
-    <div id="result" class="result" hidden>
-      <div class="sheet-label"><span>Samosale &nbsp; / &nbsp; План пилота</span><button id="revise">Изменить</button></div>
-      <div id="summary" tabindex="-1"></div>
-      <div class="tools"><button class="pill green" id="save"><svg aria-hidden="true"><use href="#save"/></svg>Печать / PDF</button><button id="copy">Скопировать план</button></div>
-      <div role="status" id="feedback"></div>
-      <button class="text-link" data-contact>Обсудить план с менеджером <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      <article class="paper" aria-live="polite">
+        <div class="sheet-label"><span>К встрече подготовим</span><span id="order">01 / 05</span></div>
+        <h3 id="question"></h3><p id="response"></p>
+        <ul id="deliverables"></ul>
+        <a class="text-link" href="#plan">Включить в план запуска <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </article>
     </div>
   </section>
   <section class="wrap section questions" id="faq" aria-labelledby="faqTitle">
-    <div><div class="kicker">Вопросы</div><h2 id="faqTitle">До старта <br>проекта</h2></div>
+    <div><h2 id="faqTitle">Вопросы <br>до запуска</h2><button class="text-link" data-contact>Задать свой вопрос <svg aria-hidden="true"><use href="#ne"/></svg></button></div>
     <div>
       <details><summary>Как сохранить накопленные бонусы гостей?</summary><p>Сначала уточним, какие данные может выгрузить текущая система. Согласуем правила переноса с вашей командой, проверим тестовую выборку и сверим остатки. Объём переноса станет понятен после проверки формата данных.</p></details>
       <details><summary>Что делать, если в ресторанах разные кассы?</summary><p>Составим список систем и версий по каждой точке. Для каждой конфигурации отдельно проверим начисление, списание и возврат. Для iiko заранее сверим <a href="https://support.samosale.ru/knowledge_base/item/329546" target="_blank" rel="noopener">требования к плагину и лицензии</a>.</p></details>
@@ -132,26 +134,51 @@
       <details><summary>Кто поможет команде после запуска?</summary><p>Согласуем с менеджером, куда сотрудники будут направлять вопросы и кто отвечает за проблемы с кассой. На <a href="https://samosale.ru/restoran" target="_blank" rel="noopener">сайте Samosale</a> указана ежедневная поддержка специалистами. Отдельный регламент для сети обсудим на встрече.</p></details>
     </div>
   </section>
-  <section class="closing">
-    <div class="wrap">
-      <h2>Начнём со знакомства<br>с вашей сетью</h2>
-      <button class="pill gold" data-contact>Обсудить проект <svg aria-hidden="true"><use href="#ne"/></svg></button>
+  <section class="wrap section planning" id="plan" aria-labelledby="planTitle">
+    <div>
+      <div class="kicker">План запуска</div>
+      <h2 id="planTitle">Составьте план<br>для вашей сети</h2>
+      <p>Выберите задачу и условия запуска. Получите план первой встречи, который можно сохранить и переслать коллегам.</p>
+      <small>Без регистрации. Ответы остаются в браузере.</small>
+    </div>
+    <form id="brief">
+      <label class="wide">Название сети <span>по желанию</span><input id="company" maxlength="55" placeholder="Например, Терра" autocomplete="organization"></label>
+      <label>Ресторанов в сети<input type="number" id="count" required min="1" max="99999" value="24"></label>
+      <label>Кассовая система<select id="pos"><option>iiko</option><option>r_keeper</option><option>Эвотор</option><option>Несколько систем</option><option>Другая</option><option selected>Уточним на встрече</option><option>Tillypad</option></select></label>
+      <label class="wide">Главная задача<select id="task"><option>Вернуть постоянных гостей</option><option>Перейти с другой программы</option><option>Открыть новый ресторан</option><option>Начать собирать базу гостей</option></select></label>
+      <label class="wide">С кем предстоит согласование?<select id="stakeholder"><option>Со всей командой</option><option>С руководством</option><option>С маркетингом</option><option>С ИТ и безопасностью</option><option>С финансами</option><option>С управляющими</option></select></label>
+      <button class="btn green wide">Сформировать план <svg aria-hidden="true"><use href="#ne"/></svg></button>
+    </form>
+    <div id="result" class="result" hidden>
+      <div class="sheet-label"><span>Samosale &nbsp; / &nbsp; План пилота</span><button id="revise">Изменить</button></div>
+      <div id="summary" tabindex="-1"></div>
+      <div class="tools"><button class="btn green" id="save"><svg aria-hidden="true"><use href="#save"/></svg>Печать / PDF</button><button id="copy">Скопировать план</button></div>
+      <div role="status" id="feedback"></div>
+      <button class="text-link" data-contact>Обсудить план с менеджером <svg aria-hidden="true"><use href="#ne"/></svg></button>
     </div>
   </section>
 </main>
-<footer class="wrap"><a href="#top"><img width="136" height="22" src="../assets/brand.svg" alt="Samosale"></a><span>Концепт для сетей · Состав услуг уточняйте у Samosale</span><a href="../">Для ресторанов</a><a href="https://samosale.ru/contacts">Контакты</a></footer>
+<footer class="wrap"><a href="#top"><img width="136" height="22" src="brand.svg" alt="Samosale"></a><span>Концепт для сетей · Состав услуг уточняйте у Samosale</span><a href="../">Для ресторанов</a><a href="https://samosale.ru/contacts">Контакты</a></footer>
 <dialog id="contact" aria-labelledby="contactTitle">
   <button class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
   <div class="kicker">На связи</div>
   <h2 id="contactTitle">Обсудим вашу сеть</h2>
   <p id="advice">Расскажите менеджеру о вашей задаче, числе ресторанов и кассах. На первой встрече можно сразу обсудить, кого подключить со стороны сети.</p>
-  <a class="pill green" target="_blank" rel="noopener" href="https://t.me/appsamosalebot">Написать в Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  <a class="btn green" target="_blank" rel="noopener" href="https://t.me/appsamosalebot">Написать в Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
   <a class="alternative" id="mail" href="mailto:fsv@samosale.ru">Подготовить письмо</a>
   <small>Откроется бот Samosale или ваша почта. Вы сами отправляете сообщение.</small>
 </dialog>
 <dialog id="film" aria-label="Демо программы лояльности">
   <button class="close" aria-label="Закрыть видео"><svg aria-hidden="true"><use href="#x"/></svg></button>
   <video controls playsinline preload="none" poster="../assets/loyalty-cover.jpg" src="../assets/loyalty.mp4" aria-label="Гостья ставит завтраку пять звёзд, бот благодарит её и начисляет 300 бонусов на следующий визит. Вымышленный пример."></video>
+</dialog>
+<dialog id="posInfo" aria-labelledby="posTitle">
+  <button class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
+  <div class="kicker">Подключение кассы</div>
+  <h2 id="posTitle"></h2>
+  <p id="requirements"></p>
+  <button class="btn green" id="usePos">Учесть в плане запуска <svg aria-hidden="true"><use href="#right"/></svg></button>
+  <a class="alternative" href="../#integrations">Посмотреть все интеграции</a>
 </dialog>
 </body>
 </html>
