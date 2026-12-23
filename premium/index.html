@@ -7,12 +7,12 @@
 <title>Samosale для ресторанных сетей — индивидуальная программа лояльности</title>
 <meta name="description" content="Составьте план пилота для вашей сети ресторанов. Обсудим с вашей командой бонусы, интеграцию с кассами и запуск в первых заведениях.">
 <meta property="og:title" content="Samosale для ресторанных сетей">
-<meta property="og:image" content="https://trapanuer-ww.github.io/samosale-restoran/premium/restaurant.webp">
+<meta property="og:image" content="https://trapanuer-ww.github.io/samosale-restoran/premium/desktop.jpg?v=film1">
 <link rel="icon" href="../assets/icon.svg">
 <link rel="preload" href="../assets/onest/Onest-Medium.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="restaurant.webp" as="image">
-<link rel="stylesheet" href="premium.css?v=room1">
-<script src="premium.js?v=room1" defer></script>
+<link rel="preload" href="../assets/loyalty-cover.jpg?v=wide" as="image">
+<link rel="stylesheet" href="premium.css?v=film1">
+<script src="premium.js?v=film1" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -40,31 +40,27 @@
         <p>Подключим ваши кассы, настроим бонусы и&nbsp;приглашения для гостей. Личный менеджер поможет согласовать проект и запустить пилот.</p>
         <div class="actions">
           <a class="btn green" href="#plan">Составить план запуска <svg aria-hidden="true"><use href="#right"/></svg></a>
-          <button id="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path stroke="none" fill="currentColor" d="M10 7.9 16.7 12 10 16.1Z"/></svg>Смотреть демо</button>
+          <a class="case-link" href="#case">Пример пилота <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
       </div>
-      <div id="model" class="exhibit" role="group" aria-label="Пример пути гостя в ресторане">
-        <div class="model-art" data-index="0">
-          <svg class="axes" aria-hidden="true" viewBox="0 0 1000 724" preserveAspectRatio="none">
-            <g class="wires"><path d="M-240 355 720 786M270 786 1250 331M-240 303 565 -15M441 -15 1240 316"/>
-            <path d="M-240 373 720 804M270 804 1250 349M-240 285 565 -33M441 -33 1240 298"/></g>
-          </svg>
-          <img class="restaurant" width="1474" height="1067" src="restaurant.webp" alt="Ресторан в разрезе с кассой, баром и столиками для гостей" fetchpriority="high">
-          <svg class="traces" viewBox="0 0 1000 724" aria-hidden="true" preserveAspectRatio="none">
-            <path d="M806 408V222l62-62V79" />
-            <path d="M365 425V293L148 76V45" />
-            <path d="M598 268V153L690 61V34"/>
-          </svg>
-          <button class="pin" style="--x:80.6%;--y:56.3%" aria-pressed="true" aria-label="Шаг 1. Начисление бонусов"></button>
-          <button class="pin" style="--x:36.5%;--y:58.7%" aria-pressed="false" aria-label="Шаг 2. Приглашение"></button>
-          <button class="pin" style="--x:59.8%;--y:37%" aria-pressed="false" aria-label="Шаг 3. Повторный визит"></button>
-          <div class="signal" aria-hidden="true"><span></span><b id="event">+320 бонусов</b></div>
+      <div class="player" id="player" role="group" aria-label="Демонстрация программы лояльности">
+        <video id="story" width="1408" height="864" muted playsinline loop controls preload="metadata"
+          poster="../assets/loyalty-cover.jpg?v=wide" src="../assets/loyalty.mp4?v=wide"
+          aria-label="Гостья ставит завтраку пять звёзд. В ответ бот начисляет 300 бонусов на следующий визит. Демонстрационный пример.">
+          <a href="../assets/loyalty.mp4">Открыть видео</a>
+        </video>
+        <div class="controls" hidden>
+          <button id="toggle" aria-controls="story" aria-label="Воспроизвести видео" class="paused">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+          </button>
+          <span class="caption">Бонусы за оценку</span>
+          <input type="range" id="seek" min="0" max="13" value="0" step="0.1" aria-label="Позиция видео">
+          <span class="time"><span id="elapsed">0:00</span> / <span id="duration">0:13</span></span>
+          <button id="expand" aria-controls="player" aria-label="На весь экран">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6"/><path d="M3 9h6V3M15 3v6h6M3 15h6v6M15 21v-6h6"/></svg>
+          </button>
         </div>
-        <div class="playback">
-          <button id="prev" aria-label="Предыдущий шаг"><svg aria-hidden="true"><use href="#right"/></svg></button>
-          <div aria-live="polite" aria-atomic="true"><span id="position">01</span><span class="total">/ 03</span><span id="explain">Гость оплатил ужин на 6 400 ₽</span></div>
-          <button id="next" aria-label="Следующий шаг"><svg aria-hidden="true"><use href="#right"/></svg></button>
-        </div>
+        <a id="video-link" target="_blank" rel="noopener" href="../assets/loyalty.mp4" hidden>Открыть демо в отдельном окне ↗</a>
       </div>
     </div>
   </section>
@@ -80,7 +76,7 @@
   </section>
   <section class="wrap project" id="case" aria-labelledby="caseTitle">
     <figure>
-      <img src="terra.webp" loading="lazy" alt="Зал ресторана «Терра» с оливковым деревом у окна">
+      <img src="dining-room.jpg" width="1400" height="2100" loading="lazy" alt="Сервированные столики в ресторане с тёплым вечерним светом">
       <figcaption><span>Пример проекта &nbsp; / &nbsp; Вымышленная сеть</span><div class="wordmark">TERRA</div><span>24 ресторана &nbsp; · &nbsp; 4 города</span></figcaption>
     </figure>
     <div class="story">
@@ -100,7 +96,7 @@
           </div>
         </details>
       </div>
-      <a href="terra-pilot.pdf" class="text-link" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#save"/></svg>План для руководства <span>PDF · 1 стр.</span></a>
+      <a href="terra-pilot.pdf?v=film1" class="text-link" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#save"/></svg>План для руководства <span>PDF · 1 стр.</span></a>
     </div>
   </section>
   <section id="approval" class="wrap approval" aria-labelledby="approvalTitle">
@@ -167,10 +163,6 @@
   <a class="btn green" target="_blank" rel="noopener" href="https://t.me/appsamosalebot">Написать в Telegram <svg aria-hidden="true"><use href="#ne"/></svg></a>
   <a class="alternative" id="mail" href="mailto:fsv@samosale.ru">Подготовить письмо</a>
   <small>Откроется бот Samosale или ваша почта. Вы сами отправляете сообщение.</small>
-</dialog>
-<dialog id="film" aria-label="Демо программы лояльности">
-  <button class="close" aria-label="Закрыть видео"><svg aria-hidden="true"><use href="#x"/></svg></button>
-  <video controls playsinline preload="none" poster="../assets/loyalty-cover.jpg" src="../assets/loyalty.mp4" aria-label="Гостья ставит завтраку пять звёзд, бот благодарит её и начисляет 300 бонусов на следующий визит. Вымышленный пример."></video>
 </dialog>
 <dialog id="posInfo" aria-labelledby="posTitle">
   <button class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>

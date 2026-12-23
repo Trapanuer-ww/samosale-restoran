@@ -15,13 +15,86 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const film = el('film')
-const video = film.querySelector('video')
-el('demo').onclick = () => {
-  film.showModal()
-  video.play().catch(() => { video.controls = true })
+const player = el('player')
+const video = el('story')
+const toggle = el('toggle')
+const seek = el('seek')
+const expand = el('expand')
+const controls = player.querySelector('.controls')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let wantsPlayback = !motion.matches
+let visible = false
+
+function displayTime(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
 }
-film.onclose = () => { video.pause(); video.currentTime = 0 }
+function updateTime() {
+  if (Number.isFinite(video.duration)) {
+    seek.max = video.duration
+    el('duration').textContent = displayTime(video.duration)
+  }
+  seek.value = video.currentTime
+  seek.style.setProperty('--progress', (100 * video.currentTime / seek.max) + '%')
+  const time = displayTime(video.currentTime)
+  el('elapsed').textContent = time
+  seek.setAttribute('aria-valuetext', time + ' из ' + el('duration').textContent)
+}
+function updatePlayState() {
+  toggle.classList.toggle('paused', video.paused)
+  toggle.setAttribute('aria-label', video.paused ? 'Воспроизвести видео' : 'Приостановить видео')
+}
+function syncPlayback() {
+  if (!wantsPlayback || document.hidden || !visible || document.querySelector('dialog[open]')) {
+    video.pause()
+    return
+  }
+  video.play().catch(updatePlayState)
+}
+function togglePlayback() {
+  wantsPlayback = video.paused
+  if (wantsPlayback) visible = true
+  syncPlayback()
+}
+function unavailable() {
+  controls.hidden = true
+  el('video-link').hidden = false
+}
+video.controls = false
+controls.hidden = false
+if (video.error) unavailable()
+video.addEventListener('error', unavailable)
+video.addEventListener('loadedmetadata', updateTime)
+video.addEventListener('timeupdate', updateTime)
+video.addEventListener('play', updatePlayState)
+video.addEventListener('pause', updatePlayState)
+seek.oninput = () => { video.currentTime = Number(seek.value); updateTime() }
+toggle.onclick = video.onclick = togglePlayback
+updateTime()
+document.addEventListener('visibilitychange', syncPlayback)
+motion.addEventListener('change', () => {
+  wantsPlayback = !motion.matches
+  syncPlayback()
+})
+new IntersectionObserver(([entry]) => {
+  visible = entry.intersectionRatio >= 0.4
+  syncPlayback()
+}, { threshold: 0.4 }).observe(video)
+new MutationObserver(syncPlayback).observe(document.body, {subtree:true,attributeFilter:['open']})
+
+const canExpand = document.fullscreenEnabled && player.requestFullscreen
+expand.hidden = !canExpand && !video.webkitEnterFullscreen
+expand.onclick = async () => {
+  if (document.fullscreenElement) return document.exitFullscreen()
+  if (canExpand) {
+    try { await player.requestFullscreen(); return } catch { /* Native player fallback */ }
+  }
+  if (video.webkitEnterFullscreen) video.webkitEnterFullscreen()
+  else window.open(video.currentSrc || video.src, '_blank', 'noopener')
+}
+document.addEventListener('fullscreenchange', () => {
+  expand.setAttribute('aria-label', document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран')
+})
+
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close()
   dialog.onclick = event => {
@@ -194,31 +267,6 @@ document.querySelector('.paper a').onclick = () => {
   if (form.hidden) el('revise').click()
   el('stakeholder').selectedIndex = roles.findIndex(b => b.getAttribute('aria-pressed') === 'true') + 1
 }
-const events = [
-  ['+320 бонусов', 'Гость оплатил ужин на 6 400 ₽'],
-  ['Приглашение', 'После паузы бот напомнил о бонусах'],
-  ['−320 бонусов', 'Гость вернулся и списал бонусы']
-]
-const pins = [...document.querySelectorAll('.pin')]
-let current = 0
-function showEvent(index) {
-  current = (index + events.length) % events.length
-  pins.forEach((pin,i) => pin.setAttribute('aria-pressed', String(i === current)))
-  document.querySelector('.model-art').dataset.index = current
-  el('event').textContent = events[current][0]
-  el('explain').textContent = events[current][1]
-  el('position').textContent = '0' + (current + 1)
-}
-pins.forEach((button, i) => {
-  button.onclick = () => showEvent(i)
-})
-el('prev').onclick = () => showEvent(current - 1)
-el('next').onclick = () => showEvent(current + 1)
-el('model').onkeydown = event => {
-  if (event.key === 'ArrowLeft') showEvent(current - 1)
-  if (event.key === 'ArrowRight') showEvent(current + 1)
-}
-
 const visitEnding = new Intl.PluralRules('ru')
 const visitNames = {one:'дополнительный визит',few:'дополнительных визита',many:'дополнительных визитов'}
 function showThreshold() {
